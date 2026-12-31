@@ -1,0 +1,11 @@
+# Dépendances et builds
+node_modules/
+dist/
+
+# Secrets : jamais sur git (sauf l'exemple)
+.env
+.env.*
+!.env.example
+
+# Base de données Docker locale
+backend/data/postgres/
