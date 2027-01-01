@@ -4,7 +4,6 @@ import expensesRouter from "./routes/expenses.ts";
 import cors from 'cors';
 // ...
 const app = express();
-app.use(cors({ origin: ['http://localhost:5173'] }));
 app.use(
   cors({
     origin: ['http://localhost:5173', /\.onrender\.com$/],

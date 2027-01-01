@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Expense } from "../types/Expense";
+const host = import.meta.env.VITE_API_URL || "http://unknown-api-url.com";
 
 function useExpenses() {
   const [expenses, setExpenses] = useState<Expense[]>([]);
@@ -10,7 +11,7 @@ function useExpenses() {
 
   const fetchExpenses = async () => {
     try {
-        const response = await fetch("/api/expenses");
+        const response = await fetch(`${host}/api/expenses`);
         if(!response.ok){
             throw new Error("Impossible de charger les dépenses");
         }
@@ -26,7 +27,7 @@ function useExpenses() {
 
   const addExpense = async (expense: Expense) => {
   try {
-    const response = await fetch("/api/expenses", {
+    const response = await fetch(`${host}/api/expenses`, {
       method: "POST",                                   // on ajoute, on ne lit pas
       headers: { "Content-Type": "application/json" },  // « je t'envoie du JSON »
       body: JSON.stringify(expense),                    // la dépense, en texte
@@ -43,7 +44,7 @@ function useExpenses() {
 
  const resetExpenses = async () => {
   try {
-    const response = await fetch("/api/expenses/reset", {
+    const response = await fetch(`${host}/api/expenses/reset`, {
       method: "POST",                                   
       headers: { "Content-Type": "application/json" },  // « je t'envoie du JSON »
     });
