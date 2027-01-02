@@ -1,26 +1,22 @@
 import type  { Expense } from "../types/Expense.ts";
-import fs from "node:fs";
-import path from "node:path";
+import { db } from "../src/prisma/db.ts";
 
-const filePath = path.join(import.meta.dirname, "../data/expenses.json");
-const initExpense = path.join(import.meta.dirname, "../data/expenses.init.json")
-
-export function getAllExpenses(): Expense[] {
-  const text = fs.readFileSync(filePath, "utf-8");
-  return JSON.parse(text);
+export async function getAllExpenses(): Promise<Expense[]> {
+    const expenses = await db.orm.public.Expense.all();
+  
+  return expenses;
 }
 
-export function addExpense(expense: Expense) {
-         const expenses = getAllExpenses();
-         expenses.push(expense);
-
-         fs.writeFileSync(filePath, JSON.stringify(expenses, null, 2));  // 3. enregistrer
-
-    return expense;
+export async function addExpense(expense: Expense) {
+             const expenses = await db.orm.public.Expense.createAll([{
+              date: expense.date,
+              description: expense.description,
+              payer: expense.payer,
+              amount: expense.amount,
+             }])
+    return expenses;
 }
 
-export function reset() {
-    const expense = fs.readFileSync(initExpense,"utf-8");
-     fs.writeFileSync(filePath,expense); 
-    return JSON.parse(expense);
+export async function reset() {
+await db.orm.public.Expense.where((e) => e.id.gt(0)).deleteAll();
 }

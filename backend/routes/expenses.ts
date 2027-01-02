@@ -4,29 +4,29 @@ import { log } from "console";
 
 const router = Router();
 
-router.get("/expenses", (req, res) => {
+router.get("/expenses", async (req, res) => {
   try {
-    res.json(getAllExpenses());
+    res.json(await getAllExpenses());
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Impossible de lire les dépenses" });
   }
 });
 
-router.post("/expenses", (req, res) => {
+router.post("/expenses", async (req, res) => {
     const expensesID = req.body;
   try {
-    res.json(addExpense(expensesID));
+    res.json(await addExpense(expensesID));
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Impossible de lire les dépenses" });
   } 
 });
 
-router.post("/expenses/reset", (req, res) => {
+router.post("/expenses/reset", async (req, res) => {
     
   try {
-    res.json({ message: "Dépenses réinitialisées", expenses: reset() });
+    res.json({ message: "Dépenses réinitialisées", expenses: await reset() });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Impossible de reset les dépenses " });
